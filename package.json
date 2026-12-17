@@ -1,0 +1,29 @@
+{
+  "name": "george",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Consent-based profile directory for Kenya - frontend, API and shared schemas.",
+  "packageManager": "pnpm@11.0.8",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:shared": "pnpm --filter @george/shared build",
+    "build": "pnpm build:shared && pnpm --filter @george/api build && pnpm --filter @george/web build",
+    "dev": "pnpm build:shared && pnpm --parallel --filter @george/api --filter @george/web dev",
+    "lint": "pnpm build:shared && pnpm -r lint",
+    "typecheck": "pnpm build:shared && pnpm -r typecheck",
+    "test": "pnpm build:shared && pnpm --filter @george/api test",
+    "test:e2e": "pnpm build:shared && pnpm --filter @george/web test:e2e",
+    "audit": "pnpm audit --audit-level high",
+    "secrets:scan": "node scripts/secret-scan.mjs",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}

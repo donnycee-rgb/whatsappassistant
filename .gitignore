@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Environment files - never commit real values
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+.e2e/
+apps/web/.e2e/
+
+# Logs
+*.log
+logs/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local data
+.local/
+tmp/
