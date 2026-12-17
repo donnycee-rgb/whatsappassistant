@@ -214,6 +214,40 @@ describe('public search', () => {
     expect(errorCode(deepRes.body)).toBe('DEPTH_LIMIT_REACHED');
   });
 
+  it('does not let county or occupation filters reveal fields the owner has not made PUBLIC', async () => {
+    const { lookups } = await setupPublishedOwner(app, {
+      visibilities: {
+        displayName: 'PUBLIC',
+        headline: 'APPROVED',
+        occupation: 'HIDDEN',
+        organisationType: 'PUBLIC',
+        organisations: 'HIDDEN',
+        services: 'APPROVED',
+        about: 'APPROVED',
+        location: 'HIDDEN',
+        photo: 'PUBLIC',
+      },
+    });
+
+    // The profile is still findable by its public display name...
+    const byName = await app.client().get<SearchBody>('/api/v1/search?q=amina');
+    expect(byName.status).toBe(200);
+    expect(byName.body.items.some((item) => item.handle === OWNER_HANDLE)).toBe(true);
+
+    // ...but a filter on a hidden field must behave as if the profile does not match.
+    const byHiddenCounty = await app.client().get<SearchBody>(
+      `/api/v1/search?q=amina&countyId=${lookups.nairobiCountyId}`,
+    );
+    expect(byHiddenCounty.status).toBe(200);
+    expect(byHiddenCounty.body.items.some((item) => item.handle === OWNER_HANDLE)).toBe(false);
+
+    const byHiddenOccupation = await app.client().get<SearchBody>(
+      `/api/v1/search?q=amina&occupationId=${lookups.tailorOccupationId}`,
+    );
+    expect(byHiddenOccupation.status).toBe(200);
+    expect(byHiddenOccupation.body.items.some((item) => item.handle === OWNER_HANDLE)).toBe(false);
+  });
+
   it('validates query input strictly and supports county and occupation filters', async () => {
     const { lookups } = await setupPublishedOwner(app);
 

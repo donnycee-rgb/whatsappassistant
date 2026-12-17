@@ -131,8 +131,8 @@ export class SearchService {
             p.search_text ILIKE ${likePattern} ESCAPE '\\'
             OR word_similarity(${q}, p.search_text) >= 0.35
           )
-          AND (${countyId}::uuid IS NULL OR p.county_id = ${countyId}::uuid)
-          AND (${occupationId}::uuid IS NULL OR p.occupation_id = ${occupationId}::uuid)
+          AND (${countyId}::uuid IS NULL OR (p.county_id = ${countyId}::uuid AND p.location_vis = 'PUBLIC'::"Visibility"))
+          AND (${occupationId}::uuid IS NULL OR (p.occupation_id = ${occupationId}::uuid AND p.occupation_vis = 'PUBLIC'::"Visibility"))
           AND (
             ${viewer}::uuid IS NULL
             OR NOT EXISTS (

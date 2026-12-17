@@ -14,7 +14,7 @@
     "lint": "pnpm build:shared && pnpm -r lint",
     "typecheck": "pnpm build:shared && pnpm -r typecheck",
     "test": "pnpm build:shared && pnpm --filter @george/api test",
-    "test:e2e": "pnpm build:shared && pnpm --filter @george/web test:e2e",
+    "test:e2e": "pnpm build:shared && pnpm --filter @george/api build && pnpm --filter @george/web test:e2e",
     "audit": "pnpm audit --audit-level high",
     "secrets:scan": "node scripts/secret-scan.mjs",
     "db:up": "docker compose up -d",
