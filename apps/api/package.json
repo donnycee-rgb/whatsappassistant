@@ -51,7 +51,7 @@
     "@types/jest": "^30.0.0",
     "@types/multer": "^2.0.0",
     "@types/node": "^22.15.0",
-    "@types/supertest": "^6.0.3",
+    "@types/supertest": "^7.2.1",
     "eslint": "^9.39.0",
     "jest": "^30.5.2",
     "prisma": "6.19.3",
