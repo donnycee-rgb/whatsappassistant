@@ -50,7 +50,7 @@
     "@types/express": "^5.0.0",
     "@types/jest": "^30.0.0",
     "@types/multer": "^2.0.0",
-    "@types/node": "^22.15.0",
+    "@types/node": "^26.6.12",
     "@types/supertest": "^6.0.3",
     "eslint": "^9.39.0",
     "jest": "^30.5.2",
